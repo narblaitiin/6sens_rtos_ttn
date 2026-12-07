@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-//  ========== includes ====================================================================
+//  ========== includes ===================================================================
 #include "app_lorawan.h"
 
-//  ========== globals =====================================================================
+//  ========== globals ====================================================================
 // define GPIO specifications for the LEDs used to indicate transmission (TX) and reception (RX)
 static const struct gpio_dt_spec led_tx = GPIO_DT_SPEC_GET(LED_0, gpios);
 
@@ -27,7 +27,7 @@ static void lorwan_datarate_changed(enum lorawan_datarate dr)
 	printk("new datarate: DR_%d, max payload %d\n", dr, max_size);
 }
 
-//  ========== main ========================================================================
+//  ========== main =======================================================================
 int8_t main(void)
 {
 	char payload[] =  {'h', 'e', 'l', 'l', 'o', 'w', 'o', 'r', 'l', 'd'};
