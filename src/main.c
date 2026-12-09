@@ -31,7 +31,7 @@ static void lorwan_datarate_changed(enum lorawan_datarate dr)
 int8_t main(void)
 {
 	char payload[] =  {'h', 'e', 'l', 'l', 'o', 'w', 'o', 'r', 'l', 'd'};
-	int8_t ret;
+	int ret;
 
 	// configure LEDs for TX and RX indication
 	gpio_pin_configure_dt(&led_tx, GPIO_OUTPUT_ACTIVE);
