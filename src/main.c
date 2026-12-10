@@ -8,15 +8,22 @@
 //  ========== includes ===================================================================
 #include "app_lorawan.h"
 
+//  ========== defines ====================================================================
+#define MAX_PAYLOAD_SIZE 256
+
 //  ========== globals ====================================================================
 // define GPIO specifications for the LEDs used to indicate transmission (TX) and reception (RX)
-static const struct gpio_dt_spec led_tx = GPIO_DT_SPEC_GET(LED_0, gpios);
+static const struct gpio_dt_spec led_tx = GPIO_DT_SPEC_GET(LED_1, gpios);
 
-static void dl_callback(uint8_t port, bool data_pending,
-			int16_t rssi, int8_t snr,
-			uint8_t len, const uint8_t *hex_data)
+static void dl_callback(uint8_t port, uint8_t flags,
+                        int16_t rssi, int8_t snr,
+                        uint8_t len, const uint8_t *data)
 {
-	printk("Port %d, Pending %d, RSSI %ddB, SNR %ddBm\n", port, data_pending, rssi, snr);
+    printk("Downlink: port=%u, pending=%u, RSSI=%d dBm, "
+           "SNR=%d dB, len=%u\n",
+           (unsigned int)port,
+           (unsigned int)((flags & LORAWAN_DATA_PENDING) != 0),
+           (int)rssi, (int)snr, (unsigned int)len);
 }
 
 static void lorwan_datarate_changed(enum lorawan_datarate dr)
@@ -49,6 +56,13 @@ int8_t main(void)
 		return 0;
 	}
 
+	// set the region (Europe)
+	ret = lorawan_set_region(LORAWAN_REGION_EU868);
+	if (ret < 0) {
+		printk("failed to start LoRaWAN stack. error: %d\n", ret);
+		return 0;
+	}
+
 	// start the LoRaWAN stack
 	ret = lorawan_start();
 	if (ret < 0) {
@@ -61,13 +75,6 @@ int8_t main(void)
 	}
 
 	printk("starting LoRaWAN stack\n");
-
-    // set the region (Europe)
-	ret = lorawan_set_region(LORAWAN_REGION_EU868);
-	if (ret < 0) {
-		printk("failed to start LoRaWAN stack. error: %d\n", ret);
-		return 0;
-	}
 
 	// indicate device activity by toggling the reception LED
 	gpio_pin_set_dt(&led_tx, 1);

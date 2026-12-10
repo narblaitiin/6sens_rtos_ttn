@@ -18,7 +18,7 @@
 
 //  ========== defines ====================================================================
 #define DELAY 			        K_MSEC(20000)
-#define LED_0 DT_ALIAS(led0)
+#define LED_1 DT_ALIAS(led1)
 
 // customize based on network configuration
 #define LORAWAN_DEV_EUI     { 0x70, 0xB3, 0xD5, 0x7E, 0xD0, 0x06, 0xB4, 0x66 }  // node 2
